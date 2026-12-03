@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grad Interview Cue Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, direct, a stage cue card — read aloud, nothing else.
+   IDEA: the stack of index cards a host flips through just off camera.
+   PICTURE: each pair's two questions, huge, on a white card; home is the briefing card.
+   COLOUR and TYPE: ACI slate #1F3541 ground, white card, ACI orange #F26520 accent; Titillium Web (ACI site font).
+   LAYOUT: one card per screen, pair buttons on home, fixed Back / Home / Next bar at the bottom. */
+:root{color-scheme:light dark;--bg:light-dark(#1F3541,#12212a);--card:light-dark(#fff,#1a2c36);--ink:light-dark(#1F3541,#f1f4f5);--soft:light-dark(#566770,#a9b6bc);--line:light-dark(#e2e6e8,#2c4250);--tint:light-dark(#fdf0e8,#2b2420);--orange:#F26520;--oink:light-dark(#B04A12,#F7965F);--slate:#1F3541;--dim:light-dark(#2f4a59,#2a4252);--onbg:#f1f4f5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Titillium Web",system-ui,sans-serif;overflow-x:clip;padding-bottom:100px}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+.head{color:var(--onbg);padding:6px 2px 14px}
+.kick{font-size:14px;font-weight:600;opacity:.75;margin:0 0 4px}
+h1{font-weight:700;font-size:clamp(28px,8vw,40px);line-height:1.05;margin:0;text-wrap:balance;color:#fff}
+.pain{margin:8px 0 0;font-size:15px;opacity:.8}
+.card{background:var(--card);border-radius:18px;padding:22px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card+.card{margin-top:12px}
+h2{font-weight:700;font-size:20px;line-height:1.15;margin:0 0 10px}
+.card p{margin:0 0 10px}
+.q{padding:4px 0 18px}
+.q+.q{border-top:2px dashed var(--line);padding-top:20px}
+.qn{display:inline-block;background:var(--slate);color:#fff;font-weight:700;font-size:14px;border-radius:99px;padding:2px 11px;margin-bottom:8px}
+.qt{font-size:clamp(24px,6.6vw,32px);line-height:1.2;font-weight:600;color:var(--ink);margin:0 0 12px!important;text-wrap:balance}
+.start{background:var(--tint);border-radius:12px;padding:10px 14px;font-size:17px;margin:0!important}
+.start b{color:var(--oink);font-weight:700}
+.note{font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px;margin:4px 0 0!important}
+.say{border-left:4px solid var(--orange);padding:2px 0 2px 12px;margin:0 0 12px}
+ol.steps{margin:0;padding-left:22px}ol.steps li{margin-bottom:8px}
+.row{padding:10px 0;border-top:1px solid var(--line)}
+.row b{display:block;font-size:14px;color:var(--soft);font-weight:600}
+label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--orange);margin-top:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.go{display:flex;flex-direction:column;justify-content:center;min-height:76px;padding:12px 14px;border:0;border-radius:14px;background:var(--orange);color:#fff;text-align:left;font:600 15px/1.25 "Titillium Web",sans-serif;cursor:pointer}
+.go b{font-weight:700;font-size:20px;display:block;margin-bottom:2px}
+.go.alt{background:var(--dim)}
+.go.wide{grid-column:1/-1}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;border-top:1px solid rgba(255,255,255,.15)}
+.bar button{flex:1;max-width:220px;min-height:56px;border:0;border-radius:14px;font:700 19px "Titillium Web",sans-serif;cursor:pointer;color:#fff;background:#2f4a59}
+.bar .next{background:var(--orange)}
+.bar .home{flex:0 0 72px}
+.bar button:disabled{opacity:.35}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pos{text-align:center;color:var(--onbg);opacity:.6;font-size:14px;margin-top:14px}
+@media(prefers-reduced-motion:no-preference){#view{animation:in .18s ease}@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap" id="view"></div>
+<div class="bar">
+  <button id="prev" type="button" aria-label="Previous screen">‹ Back</button>
+  <button id="home" class="home" type="button" aria-label="Home">Home</button>
+  <button id="next" class="next" type="button" aria-label="Next screen">Next ›</button>
+</div>
+
+<script>
+{
+const screens=[
+  {id:"pair-1",label:"Pair 1",title:"Before ACI vs. Today",pain:"Feeling stuck in life without a clear direction.",q:[["A year ago, before ACI, where were you?","A year ago, I was…"],["What do you call yourself now?","Today, I'm a…"]]},
+  {id:"pair-2",label:"Pair 2",title:"Tired of Not Getting Ahead",pain:"Dead-end jobs, money stress, no room to grow.",q:[["What were you tired of before ACI?","I was tired of…"],["Why did you decide career training at ACI was the right move for you?","I chose ACI because I wanted…"]]},
+  {id:"pair-3",label:"Pair 3",title:"It's Not Too Late",pain:"Feeling too old to start over.",note:"Best for career changers and older grads. If the grad is young, skip to Pair 4.",q:[["What concerns did you have about starting over at this point in your life?","I was worried that…"],["What would you tell someone who thinks it's too late to start a new career?","It's never too late…"]]},
+  {id:"pair-4",label:"Pair 4",title:"No Experience, New Skills",pain:"No experience, low confidence, fear of not being capable.",q:[["How much experience did you have in your new career field before attending ACI?","Before ACI, I'd never…"],["What can you do today that you never thought you could do before?","Now I can…"]]},
+  {id:"pair-5",label:"Pair 5",title:"Was It Worth It?",pain:"Unsure career training is worth it.",q:[["On a scale of 1 to 10, how sure were you that career school was right for you?","Honestly, I was a…"],["Looking back, what's the best thing ACI gave you?","The best thing ACI gave me was…"]]},
+  {id:"veterans",label:"Veterans",title:"Finding Purpose After the Military",pain:"Finding direction and a meaningful civilian career.",note:"Veterans only. Use this instead of their rotation pair.",q:[["What was your biggest career challenge after leaving the military?","After the military…"],["How has attending ACI helped you find a new direction?","ACI helped me…"]]},
+  {id:"wild",label:"Wild cards",title:"Wild Cards",pain:"Use when a grad is a great talker, or you have extra time.",wild:true}
+];
+const order=["home",...screens.map(s=>s.id)];
+
+const checks=["Release form signed. No form, no filming.","DSLR on tripod, horizontal, 4K. Lens at eye level.","Grad centered, head and shoulders, space above head.","Focus on the eyes (face/eye autofocus on).","Mic plugged in. Record 5 seconds, play back with headphones.","Spare battery and empty card. Check the red record light.","Quiet spot, light in front of the grad's face.","Sign card and marker ready.","Goal: 2+ grads each from Medical Assistant, HVAC-R, Electrical, Welding."];
+const rescue=[["They freeze","\"No pressure. Just tell me like you'd tell a friend.\""],["One-word answer","\"Tell me more about that.\""],["Vague answer","\"Give me one example.\""],["Talks over a minute","\"That was great. Can you say that in one sentence?\""],["Skipped the sentence starter","\"Love it. Say it once more, starting with the words on the card.\""],["They get emotional","Say nothing. Keep recording. This is the best footage."],["They mention pay or salary","\"Let's try that once more without the numbers.\""]];
+const dd=[["Do","Stay quiet while they talk. Keep recording between questions. Let silence happen."],["Do","Ask before using anything very personal."],["Don't","Ask about pay, salary, or whether they have a job yet."],["Don't","Ask questions that aren't in this app. Don't delete any takes."]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const rows=a=>a.map(r=>`<div class="row"><b>${esc(r[0])}</b>${esc(r[1])}</div>`).join("");
+const qBlock=(q,i)=>`<div class="q"><span class="qn">Question ${i+1}</span><p class="qt">"${esc(q[0])}"</p><p class="start">Start with: <b>"${esc(q[1])}"</b></p></div>`;
+const view=document.getElementById("view");
+
+function homeHTML(){
+  const done=store.get("aci-checks",[]);
+  return `<div class="head"><p class="kick">ACI graduation interviews</p><h1>2 questions per grad. About 2 minutes each.</h1></div>
+  <div class="card"><h2>How it works</h2><ol class="steps">
+    <li>Get the release form signed.</li>
+    <li>Say the intro below, then press record.</li>
+    <li>Warm-up: <b>"Tell me your first name and the program you just finished."</b></li>
+    <li>Ask the next pair in order: grad 1 gets Pair 1, grad 2 gets Pair 2… after Pair 5, start over.</li>
+    <li>Veteran? Use the <b>Veterans</b> pair instead.</li>
+    <li>Great talker or extra time? Add a <b>Wild card</b>.</li>
+    <li>After each answer, count to 3 before you speak.</li>
+  </ol></div>
+  <div class="card"><h2>Go to questions</h2><div class="grid">
+    ${screens.map(s=>`<button class="go${s.id==="veterans"||s.wild?" alt":""}${s.wild?" wide":""}" type="button" data-go="${s.id}"><b>${esc(s.label)}</b>${esc(s.title)}</button>`).join("")}
+  </div></div>
+  <div class="card"><h2>Say this before recording</h2>
+    <p class="say">"Congratulations! This takes about 2 minutes. No wrong answers, and we can redo anything. Just talk to me, not the camera."</p>
+    <p class="say">"For each question, I'll show you how to start your answer. Just say those words and keep going."</p>
+    <p class="note">Hold up the phone so they can read the "Start with" line.</p></div>
+  <div class="card"><h2>Setup checklist</h2>${checks.map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${done.includes(i)?"checked":""}><span>${esc(c)}</span></label>`).join("")}</div>
+  <div class="card"><h2>If they freeze or ramble</h2>${rows(rescue)}</div>
+  <div class="card"><h2>Do and don't</h2>${rows(dd)}</div>`;
+}
+function wildHTML(s){
+  return `<div class="head"><p class="kick">${esc(s.label)}</p><h1>${esc(s.title)}</h1><p class="pain">${esc(s.pain)}</p></div>
+  <div class="card"><h2>The cost of doing nothing</h2>
+    ${qBlock(["Where do you think you'd be today if you hadn't decided to go back to school?","I'd probably still be…"],0)}
+    ${qBlock(["Someone's watching this on their couch, putting it off. Tell them.","Don't wait. Call ACI because…"],1)}</div>
+  <div class="card"><h2>Family</h2>
+    <div class="q"><p class="qt">"Who's here for you today?"</p><p class="start">Start with: <b>"I did this for…"</b></p></div></div>
+  <div class="card"><h2>Sign card (silent shot)</h2>
+    <p>Grad writes <b>"I used to be ___. Now I'm ___."</b> Hold it 5 seconds, lower it, smile.</p>
+    <p class="note">Also grab: certificate with family (5 sec). Trades grads: close-up of hands, then pull back to face.</p></div>`;
+}
+function pairHTML(s){
+  return `<div class="head"><p class="kick">${esc(s.label)}</p><h1>${esc(s.title)}</h1><p class="pain">${esc(s.pain)}</p></div>
+  <div class="card">${s.q.map(qBlock).join("")}${s.note?`<p class="note">${esc(s.note)}</p>`:""}</div>`;
+}
+
+let cur="home";
+function show(id){
+  if(!order.includes(id))id="home";
+  cur=id;
+  const s=screens.find(x=>x.id===id);
+  view.innerHTML=(id==="home"?homeHTML():s.wild?wildHTML(s):pairHTML(s))+`<p class="pos">${order.indexOf(id)+1} of ${order.length}</p>`;
+  view.style.animation="none";void view.offsetWidth;view.style.animation="";
+  const i=order.indexOf(id);
+  document.getElementById("prev").disabled=i===0;
+  document.getElementById("next").disabled=i===order.length-1;
+  if(location.hash.slice(1)!==id){try{history.replaceState(null,"","#"+id)}catch(e){}}
+  window.scrollTo({top:0});
+}
+const step=d=>{const i=order.indexOf(cur)+d;if(i>=0&&i<order.length)show(order[i])};
+document.getElementById("prev").addEventListener("click",()=>step(-1));
+document.getElementById("next").addEventListener("click",()=>step(1));
+document.getElementById("home").addEventListener("click",()=>show("home"));
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+view.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)show(b.dataset.go)});
+view.addEventListener("change",e=>{if(!e.target.matches("input[type=checkbox]"))return;const i=+e.target.dataset.i;const s=new Set(store.get("aci-checks",[]));e.target.checked?s.add(i):s.delete(i);store.set("aci-checks",[...s])});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&h!==cur)show(h)});
+
+show(location.hash.slice(1)||"home");
+}
+</script>
+</body>
+</html>
