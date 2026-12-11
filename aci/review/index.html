@@ -75,17 +75,13 @@ main.wrap{padding-block:32px 8px}
 .prog[aria-checked=true]{border-color:var(--red);background:var(--bg);box-shadow:inset 0 0 0 1px var(--red)}
 .prog[aria-checked=true]::after{border-color:var(--org);background:radial-gradient(circle,var(--org) 0 5px,var(--bg) 6px)}
 .qrbox{flex:none}
-.qrbox summary{display:none}
-.qrbox summary::-webkit-details-marker{display:none}
 @media(max-width:600px){
  .progs{grid-template-columns:minmax(0,1fr);gap:8px}
  .prog{min-height:60px;padding:12px 16px;font-size:17px}
  .out{margin-top:16px;padding:18px 16px;scroll-margin-top:12px}
  .go{min-height:60px}
  .share{flex-direction:column;align-items:stretch;gap:12px}
- .qrbox{order:2;width:100%}
- .qrbox summary{width:100%;display:flex;align-items:center;justify-content:center;min-height:44px;border:2px solid var(--line);border-radius:999px;font-weight:700;cursor:pointer;list-style:none}
- .qrbox[open] summary{margin-bottom:12px}
+ .qrbox{order:-1;width:100%}
  .qr{margin:0 auto;width:200px;height:200px}
  .share .sl{flex:none;width:100%;display:flex;flex-direction:column;gap:6px}
  .share .sh,.share .url{margin:0}
@@ -126,10 +122,9 @@ main.wrap{padding-block:32px 8px}
       <span data-t="btn">Write a Google review</span>
     </a>
     <div class="share">
-      <details class="qrbox" id="qrbox">
-        <summary data-t="showqr">Show QR code</summary>
+      <div class="qrbox" id="qrbox">
         <div class="qr" id="qr" role="img" aria-label="QR code"></div>
-      </details>
+      </div>
       <div class="sl">
         <p class="sh" data-t="share">Scan or share this link</p>
         <a class="url" id="url" href="#" target="_blank" rel="noopener"></a>
@@ -2484,8 +2479,8 @@ const PLACEHOLDERS = false; /* set false once real values are in */
 /* ============================== */
 
 const T = {
-  en: { h1:'Rate your ACI experience', sub:'Your honest review helps the next person decide if a new career is right for them.', pick:'Pick your program', leave:'Leave your review on Google', for:'Reviews for our', btn:'Write a Google review', alt:'Rather share feedback privately?', howh:'New to Google reviews?', h1s:'Tap the orange button. Google opens with the review box ready.', h2s:'Sign in with any Google or Gmail account if asked.', h3s:'Pick your stars, write a few honest words in English or Spanish, and tap Post.', share:'Scan or share this link', showqr:'Show QR code', copy:'Copy link', copied:'Copied!' },
-  es: { h1:'Califica tu experiencia en ACI', sub:'Tu reseña honesta ayuda a la próxima persona a decidir si una nueva carrera es para ella.', pick:'Elige tu programa', leave:'Deja tu reseña en Google', for:'Reseñas para nuestro', btn:'Escribir una reseña en Google', alt:'¿Prefieres enviar comentarios en privado?', howh:'¿Primera vez dejando una reseña?', h1s:'Toca el botón naranja. Google se abre con la reseña lista.', h2s:'Inicia sesión con cualquier cuenta de Google o Gmail si te lo pide.', h3s:'Elige tus estrellas, escribe unas palabras honestas en español o inglés y toca Publicar.', share:'Escanea o comparte este enlace', showqr:'Mostrar código QR', copy:'Copiar enlace', copied:'¡Copiado!' }
+  en: { h1:'Rate your ACI experience', sub:'Your honest review helps the next person decide if a new career is right for them.', pick:'Pick your program', leave:'Leave your review on Google', for:'Reviews for our', btn:'Write a Google review', alt:'Rather share feedback privately?', howh:'New to Google reviews?', h1s:'Tap the orange button. Google opens with the review box ready.', h2s:'Sign in with any Google or Gmail account if asked.', h3s:'Pick your stars, write a few honest words in English or Spanish, and tap Post.', share:'Scan or share this link', copy:'Copy link', copied:'Copied!' },
+  es: { h1:'Califica tu experiencia en ACI', sub:'Tu reseña honesta ayuda a la próxima persona a decidir si una nueva carrera es para ella.', pick:'Elige tu programa', leave:'Deja tu reseña en Google', for:'Reseñas para nuestro', btn:'Escribir una reseña en Google', alt:'¿Prefieres enviar comentarios en privado?', howh:'¿Primera vez dejando una reseña?', h1s:'Toca el botón naranja. Google se abre con la reseña lista.', h2s:'Inicia sesión con cualquier cuenta de Google o Gmail si te lo pide.', h3s:'Elige tus estrellas, escribe unas palabras honestas en español o inglés y toca Publicar.', share:'Escanea o comparte este enlace', copy:'Copiar enlace', copied:'¡Copiado!' }
 };
 
 const q = new URLSearchParams(location.search);
@@ -2571,7 +2566,6 @@ $('l-en').addEventListener('click', () => setLang('en'));
 $('l-es').addEventListener('click', () => setLang('es'));
 function setLang(l) { lang = l; try { localStorage.setItem('aci-rev-lang', l); } catch (e) {} renderLang(); }
 
-if (!matchMedia('(max-width:600px)').matches) $('qrbox').open = true;
 renderLang();
 }
 </script>
